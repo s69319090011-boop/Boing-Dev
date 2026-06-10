@@ -1,0 +1,332 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technology Computer Animation</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #020818;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scene {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* divider */
+.divider {
+  width: 3px;
+  height: 80px;
+  background: linear-gradient(180deg, transparent, #00ccff, #0077ff, transparent);
+  box-shadow: 0 0 12px #00aaff;
+  animation: div-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes div-pulse {
+  0%,100% { opacity:0.5; height:80px; }
+  50% { opacity:1; height:100px; box-shadow: 0 0 22px #00ddff; }
+}
+
+.word {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.letter {
+  display: inline-block;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 1;
+  animation: bounce var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.word-tech .letter {
+  font-size: clamp(48px, 7vw, 88px);
+  font-family: Arial Black, Impact, sans-serif;
+  color: #fff;
+  text-shadow:
+    0 0 10px #aaddff,
+    0 0 25px #55aaff,
+    0 0 50px #0077ff,
+    2px 2px 0 #003399,
+    4px 4px 0 #001166,
+    5px 5px 0 #000833;
+  -webkit-text-stroke: 1.5px rgba(100,180,255,0.6);
+}
+
+.word-comp .letter {
+  font-size: clamp(48px, 7vw, 88px);
+  font-family: Arial Black, Impact, sans-serif;
+  color: #4ab8ff;
+  text-shadow:
+    0 0 10px #00aaff,
+    0 0 25px #0077ff,
+    0 0 50px #0044cc,
+    2px 2px 0 #0033aa,
+    4px 4px 0 #001166,
+    5px 5px 0 #000833;
+  -webkit-text-stroke: 1.5px rgba(0,180,255,0.5);
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0px) scale(1); }
+  30%     { transform: translateY(-12px) scale(1.08); }
+  60%     { transform: translateY(-5px) scale(1.03); }
+}
+
+/* Rings */
+.rings {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0,160,255,0.22);
+}
+.ring1 { width: 700px; height: 400px; animation: spin 20s linear infinite; }
+.ring2 { width: 560px; height: 300px; animation: spin 13s linear infinite reverse; border-color: rgba(0,200,255,0.18); }
+.ring3 { width: 420px; height: 200px; animation: spin 8s linear infinite; border-color: rgba(100,200,255,0.14); }
+
+.ring::before {
+  content: '';
+  position: absolute;
+  top: -5px; left: 50%;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #00ddff;
+  box-shadow: 0 0 10px #00ddff, 0 0 20px #00aaff;
+  transform: translateX(-50%);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Glow bg */
+.glow {
+  position: fixed;
+  width: 700px; height: 220px;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,80,200,0.22) 0%, transparent 70%);
+  animation: glow-pulse 3s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes glow-pulse {
+  0%,100% { transform: translate(-50%,-50%) scale(1); opacity:0.7; }
+  50%     { transform: translate(-50%,-50%) scale(1.1); opacity:1; }
+}
+
+/* Corner brackets */
+.corner {
+  position: fixed;
+  width: 50px; height: 50px;
+  border: 3px solid rgba(0,200,255,0.6);
+  z-index: 20;
+  animation: cblink 2s ease-in-out infinite;
+}
+.tl { top:16px; left:16px; border-right:none; border-bottom:none; }
+.tr { top:16px; right:16px; border-left:none; border-bottom:none; }
+.bl { bottom:16px; left:16px; border-right:none; border-top:none; }
+.br { bottom:16px; right:16px; border-left:none; border-top:none; }
+@keyframes cblink {
+  0%,100% { opacity:0.4; }
+  50% { opacity:1; box-shadow:0 0 15px rgba(0,220,255,0.6); }
+}
+
+.scanlines {
+  position: fixed; inset:0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.05) 3px, rgba(0,0,0,0.05) 4px);
+  pointer-events: none;
+  z-index: 25;
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+<div class="glow"></div>
+
+<div class="rings">
+  <div class="ring ring1"></div>
+  <div class="ring ring2"></div>
+  <div class="ring ring3"></div>
+</div>
+
+<div class="scene">
+  <div class="word word-tech" id="wt"></div>
+  <div class="divider"></div>
+  <div class="word word-comp" id="wc"></div>
+</div>
+
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+<div class="scanlines"></div>
+
+<script>
+const tech = 'TECHNOLOGY';
+const comp = 'COMPUTER';
+const wt = document.getElementById('wt');
+const wc = document.getElementById('wc');
+
+tech.split('').forEach((ch, i) => {
+  const span = document.createElement('span');
+  span.className = 'letter';
+  span.textContent = ch;
+  span.style.setProperty('--dur', '2.6s');
+  span.style.setProperty('--delay', (i * 0.09) + 's');
+  wt.appendChild(span);
+});
+
+comp.split('').forEach((ch, i) => {
+  const span = document.createElement('span');
+  span.className = 'letter';
+  span.textContent = ch;
+  span.style.setProperty('--dur', '2.6s');
+  span.style.setProperty('--delay', (i * 0.09 + 0.25) + 's');
+  wc.appendChild(span);
+});
+
+// Canvas
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const stars = Array.from({length:160}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 1.8 + 0.3,
+  speed: Math.random() * 0.5 + 0.2,
+  phase: Math.random() * Math.PI * 2,
+}));
+
+const sparks = Array.from({length:35}, () => ({
+  x: canvas.width/2 + (Math.random()-0.5)*800,
+  y: canvas.height/2 + (Math.random()-0.5)*200,
+  vx: (Math.random()-0.5)*1.8,
+  vy: (Math.random()-0.5)*1.8,
+  life: Math.random(),
+  maxLife: 0.6 + Math.random()*0.8,
+}));
+
+let t = 0;
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  t += 0.02;
+
+  stars.forEach(s => {
+    const alpha = 0.3 + 0.7 * Math.abs(Math.sin(t * s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(180,220,255,${alpha})`;
+    ctx.fill();
+  });
+
+  sparks.forEach(s => {
+    s.life += 0.013;
+    if (s.life > s.maxLife) {
+      s.x = canvas.width/2 + (Math.random()-0.5)*750;
+      s.y = canvas.height/2 + (Math.random()-0.5)*200;
+      s.vx = (Math.random()-0.5)*2;
+      s.vy = (Math.random()-0.5)*2;
+      s.life = 0;
+      s.maxLife = 0.6 + Math.random()*0.8;
+    }
+    s.x += s.vx;
+    s.y += s.vy;
+    const prog = s.life / s.maxLife;
+    const alpha = Math.sin(prog * Math.PI);
+    const r = 3 * alpha;
+    const grd = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r*4);
+    grd.addColorStop(0, `rgba(150,230,255,${alpha})`);
+    grd.addColorStop(1, `rgba(0,120,255,0)`);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, r*4, 0, Math.PI*2);
+    ctx.fillStyle = grd;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
+
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
